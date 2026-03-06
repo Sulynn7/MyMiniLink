@@ -1,0 +1,25 @@
+{
+  "profile": {
+    "name": "Kim Sulynn",
+    "avatar": "user-2"
+  },
+  "theme": {
+    "backgroundColor": "#99d86e",
+    "buttonColor": "#2f6a36",
+    "textColor": "#fafafa"
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Sulynn7"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/su_lynn216_/"
+    },
+    {
+      "label": "HKUST",
+      "url": "https://ece.hkust.edu.hk/"
+    }
+  ]
+}

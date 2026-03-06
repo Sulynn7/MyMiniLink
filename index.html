@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyMiniLink</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app">
+    <main class="card" aria-label="Profile and links">
+      <header class="profile">
+        <div class="profile-image-wrapper">
+          <div id="profile-avatar" class="profile-avatar"></div>
+        </div>
+        <h1 id="profile-name" class="profile-name"></h1>
+      </header>
+
+      <section id="links-list" class="links" aria-label="Link list">
+        <!-- Filled by script.js -->
+      </section>
+    </main>
+
+    <button
+      id="open-settings-btn"
+      class="settings-button"
+      type="button"
+      aria-label="Open settings"
+    >
+      <i data-lucide="settings"></i>
+    </button>
+
+    <div
+      id="settings-overlay"
+      class="modal-overlay hidden"
+      aria-hidden="true"
+    >
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+      >
+        <header class="modal-header">
+          <h2 id="settings-title" class="modal-title">Settings</h2>
+          <button
+            id="close-settings-btn"
+            class="icon-button"
+            type="button"
+            aria-label="Close settings"
+          >
+            &times;
+          </button>
+        </header>
+
+        <div class="modal-body">
+          <section class="modal-section">
+            <h3 class="section-title">Profile</h3>
+            <div class="field">
+              <label for="profile-name-input">Name</label>
+              <input
+                id="profile-name-input"
+                class="text-input"
+                type="text"
+                placeholder="Your name"
+              />
+            </div>
+            <div class="field">
+              <label>Profile icon</label>
+              <button
+                id="avatar-picker-trigger"
+                type="button"
+                class="text-input avatar-trigger"
+              >
+                <span id="avatar-picker-label" class="avatar-trigger-label">
+                  Select an icon
+                </span>
+              </button>
+              <div
+                id="avatar-options"
+                class="avatar-options hidden"
+                aria-label="Avatar options"
+              >
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="user"
+                  aria-label="User"
+                >
+                  <i data-lucide="user"></i>
+                </button>
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="user-2"
+                  aria-label="User bold"
+                >
+                  <i data-lucide="user-2"></i>
+                </button>
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="user-circle"
+                  aria-label="User circle"
+                >
+                  <i data-lucide="user-circle"></i>
+                </button>
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="user-circle-2"
+                  aria-label="User circle 2"
+                >
+                  <i data-lucide="user-circle-2"></i>
+                </button>
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="user-round"
+                  aria-label="User round"
+                >
+                  <i data-lucide="user-round"></i>
+                </button>
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="user-square"
+                  aria-label="User square"
+                >
+                  <i data-lucide="user-square"></i>
+                </button>
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="users"
+                  aria-label="Users"
+                >
+                  <i data-lucide="users"></i>
+                </button>
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="mars"
+                  aria-label="Male"
+                >
+                  <i data-lucide="mars"></i>
+                </button>
+                <button
+                  type="button"
+                  class="avatar-option"
+                  data-avatar="venus"
+                  aria-label="Female"
+                >
+                  <i data-lucide="venus"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="modal-section">
+            <h3 class="section-title">Theme</h3>
+            <div class="field theme-field">
+              <label for="background-color-input">Background</label>
+              <input id="background-color-input" type="color" />
+            </div>
+            <div class="field theme-field">
+              <label for="button-color-input">Button</label>
+              <input id="button-color-input" type="color" />
+            </div>
+            <div class="field theme-field">
+              <label for="text-color-input">Text</label>
+              <input id="text-color-input" type="color" />
+            </div>
+          </section>
+
+          <section class="modal-section">
+            <div class="section-header">
+              <h3 class="section-title">Links</h3>
+              <button
+                id="add-link-btn"
+                type="button"
+                class="secondary-button"
+              >
+                + Add New Link
+              </button>
+            </div>
+
+            <div id="links-settings-list" class="links-settings-list">
+              <!-- Link items rendered by script.js -->
+            </div>
+          </section>
+        </div>
+
+        <footer class="modal-footer">
+          <p id="copy-status" class="copy-status" aria-live="polite"></p>
+          <button
+            id="copy-json-btn"
+            type="button"
+            class="copy-json-btn"
+          >
+            Copy JSON
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
