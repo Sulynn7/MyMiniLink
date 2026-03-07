@@ -3,7 +3,7 @@
 A minimalist, highly customizable multi-link profile page (Link-in-bio) designed to be a personal hub for social media, portfolios, and more.
 
 ## Live Demo
-> **[Check out the live site here!](https://sulynn7.github.io/MyMiniLink/)**
+[Check out the live site here!](https://sulynn7.github.io/MyMiniLink/)
 
 ## Tech Stack
 * **Frontend:** HTML5, CSS3, Vanilla JavaScript
