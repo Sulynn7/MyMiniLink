@@ -20,6 +20,6 @@ A minimalist, highly customizable multi-link profile page (Link-in-bio) designed
 * **Challenge:** I wanted users to test different themes and link settings on the screen, but without a backend, refreshing the page would reset everything.
 * **Solution:** I implemented a "Copy JSON" feature. This allows the administrator to visually configure the UI, export the state as JSON, and directly update the `data.json` file. It acts as a lightweight, database-free CMS.
 
-### 3. Deployment with GitHub Pages
+### 2. Deployment with GitHub Pages
 * **Challenge:** Understanding how static files are served to users, compared to how they work on a local machine.
 * **Solution:** Successfully deployed the project using GitHub Pages. 
