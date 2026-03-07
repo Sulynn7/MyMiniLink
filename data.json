@@ -4,9 +4,10 @@
     "avatar": "user-2"
   },
   "theme": {
+    "accentColor": "#38ad80",
+    "textColor": "#000000",
     "backgroundColor": "#99d86e",
-    "buttonColor": "#2f6a36",
-    "textColor": "#fafafa"
+    "buttonColor": "#2f6a36"
   },
   "links": [
     {

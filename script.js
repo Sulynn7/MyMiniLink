@@ -5,9 +5,8 @@ const defaultState = {
     avatar: "user",
   },
   theme: {
-    backgroundColor: "#020617",
-    buttonColor: "#0f172a",
-    textColor: "#f9fafb",
+    accentColor: "#8dc8c1",
+    textColor: "#111111",
   },
   links: [
     {
@@ -43,10 +42,7 @@ function cacheElements() {
   els.avatarPickerLabel = document.getElementById("avatar-picker-label");
   els.avatarOptions = document.getElementById("avatar-options");
 
-  els.backgroundColorInput = document.getElementById(
-    "background-color-input"
-  );
-  els.buttonColorInput = document.getElementById("button-color-input");
+  els.accentColorInput = document.getElementById("accent-color-input");
   els.textColorInput = document.getElementById("text-color-input");
 
   els.linksSettingsList = document.getElementById("links-settings-list");
@@ -66,14 +62,18 @@ async function loadConfig() {
     }
     const json = await response.json();
     const profileFromJson = { ...(json.profile || {}) };
-    // Backwards compatibility: if old image field exists but no avatar, use default avatar
     if (!profileFromJson.avatar && profileFromJson.image) {
       profileFromJson.avatar = defaultState.profile.avatar;
     }
 
+    const themeFromJson = { ...(json.theme || {}) };
+    if (!themeFromJson.accentColor && (themeFromJson.buttonColor || themeFromJson.backgroundColor)) {
+      themeFromJson.accentColor = themeFromJson.buttonColor || themeFromJson.backgroundColor;
+    }
+
     state = {
       profile: { ...defaultState.profile, ...profileFromJson },
-      theme: { ...defaultState.theme, ...(json.theme || {}) },
+      theme: { ...defaultState.theme, ...themeFromJson },
       links:
         Array.isArray(json.links) && json.links.length > 0
           ? json.links
@@ -85,11 +85,17 @@ async function loadConfig() {
 }
 
 // Render helpers
+function hexToRgb(hex) {
+  const m = hex.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+  return m ? `${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}` : "141, 200, 193";
+}
+
 function applyTheme() {
   const root = document.documentElement;
-  root.style.setProperty("--card-bg-color", state.theme.backgroundColor);
-  root.style.setProperty("--button-color", state.theme.buttonColor);
-  root.style.setProperty("--text-color", state.theme.textColor);
+  const accent = state.theme.accentColor || "#8dc8c1";
+  root.style.setProperty("--accent-color", accent);
+  root.style.setProperty("--accent-rgb", hexToRgb(accent));
+  root.style.setProperty("--text-color", state.theme.textColor || "#111111");
 }
 
 function renderProfile() {
@@ -262,9 +268,8 @@ function addNewLink() {
 function syncFormInputs() {
   els.profileNameInput.value = state.profile.name || "";
 
-  els.backgroundColorInput.value = state.theme.backgroundColor;
-  els.buttonColorInput.value = state.theme.buttonColor;
-  els.textColorInput.value = state.theme.textColor;
+  els.accentColorInput.value = state.theme.accentColor || "#8dc8c1";
+  els.textColorInput.value = state.theme.textColor || "#111111";
   updateAvatarPickerUI();
 }
 
@@ -274,13 +279,8 @@ function bindFormEvents() {
     renderProfile();
   });
 
-  els.backgroundColorInput.addEventListener("input", (event) => {
-    state.theme.backgroundColor = event.target.value;
-    applyTheme();
-  });
-
-  els.buttonColorInput.addEventListener("input", (event) => {
-    state.theme.buttonColor = event.target.value;
+  els.accentColorInput.addEventListener("input", (event) => {
+    state.theme.accentColor = event.target.value;
     applyTheme();
   });
 
